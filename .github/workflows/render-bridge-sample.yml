@@ -2,6 +2,10 @@ name: Render bridge sample
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/render-bridge-sample.yml"
 
 permissions:
   contents: read
@@ -32,7 +36,7 @@ jobs:
       - name: Render vertical bridge short
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
-        run: npx remotion render src/index.ts BridgeShort out/bridge/bridge-short.mp4 --codec=h264 --crf=22 --scale=0.5 --concurrency=2 --gl=angle
+        run: npx remotion render src/index.ts BridgeShort out/bridge/bridge-short.mp4 --codec=h264 --crf=22 --scale=0.5 --concurrency=2 --gl=swangle
 
       - name: Upload MP4
         uses: actions/upload-artifact@v4
