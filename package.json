@@ -1,0 +1,22 @@
+{
+  "name": "claude-animated-shorts-render",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render:bridge": "remotion render src/index.ts BridgeShort out/bridge/bridge-short.mp4 --codec=h264 --crf=22 --scale=0.5 --concurrency=2"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.1.2",
+    "@react-three/postprocessing": "^3.0.4",
+    "@remotion/three": "4.0.548",
+    "postprocessing": "^6.37.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.548",
+    "typescript": "^5.7.3"
+  }
+}
