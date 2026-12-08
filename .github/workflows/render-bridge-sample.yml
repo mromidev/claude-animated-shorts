@@ -1,0 +1,43 @@
+name: Render bridge sample
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare output folders
+        run: mkdir -p out/bridge public/bridge/kenney
+
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Render vertical bridge short
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: npx remotion render src/index.ts BridgeShort out/bridge/bridge-short.mp4 --codec=h264 --crf=22 --scale=0.5 --concurrency=2 --gl=angle
+
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: bridge-short-mp4
+          path: out/bridge/bridge-short.mp4
+          if-no-files-found: error
+          retention-days: 7
