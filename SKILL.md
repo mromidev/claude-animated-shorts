@@ -17,6 +17,7 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 
 User rules that apply:
 - No captions or labels in the video.
+- For new shorts on this channel, default to 20–30 seconds (aim for 30 seconds unless asked otherwise). The included BridgeShort remains a 67.5-second technical reference; never reuse its fixed audio timeline for a shorter story. Update the Remotion duration, story timing, narration timings, and finished audio together.
 - English only.
 - Voice: one steady tone.
 - Jokes are researched real facts.
