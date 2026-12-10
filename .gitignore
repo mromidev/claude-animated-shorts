@@ -1,0 +1,9 @@
+node_modules/
+out/
+.remotion/
+.cache/
+__pycache__/
+*.py[cod]
+templates/audio/_cache/
+templates/audio/mix.wav
+templates/audio/stem_*.wav
