@@ -1,6 +1,16 @@
 name: Render animated short
 
 on:
+  push:
+    branches:
+      - main
+      - integrate/github-render-pipeline
+    paths:
+      - "src/**"
+      - "templates/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/render-bridge-sample.yml"
   workflow_dispatch:
     inputs:
       composition:
@@ -25,8 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      COMPOSITION: ${{ inputs.composition }}
-      QUALITY: ${{ inputs.quality }}
+      COMPOSITION: ${{ inputs.composition || 'BridgeShort' }}
+      QUALITY: ${{ inputs.quality || 'preview' }}
       LIBGL_ALWAYS_SOFTWARE: "1"
     steps:
       - name: Check out repository
