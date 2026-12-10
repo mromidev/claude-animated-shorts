@@ -235,7 +235,7 @@ def main():
         out, C = sfx.render(v_ref)
         C_holder["C"] = C
         return out
-    s_st = cached("sfx", _s)
+    s_st = cached(f"sfx_voice_{v_ref:.2f}", _s)
     if "C" not in C_holder:                      # cache hit: rebuild the cue list (levels are deterministic)
         C_holder["C"] = sfx.cues()
         for c in C_holder["C"]:

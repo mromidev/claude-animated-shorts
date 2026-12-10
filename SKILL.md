@@ -17,6 +17,7 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 
 User rules that apply:
 - No captions or labels in the video.
+- For new shorts on this channel, default to 20–30 seconds (aim for 30 seconds unless asked otherwise). The included BridgeShort remains a 67.5-second technical reference; never reuse its fixed audio timeline for a shorter story. Update the Remotion duration, story timing, narration timings, and finished audio together.
 - English only.
 - Voice: one steady tone.
 - Jokes are researched real facts.
@@ -164,3 +165,18 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
 - Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
 - Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+
+
+## GitHub-hosted production (repository integration)
+
+This repository now includes a GitHub Actions renderer so the complete project can be used from a phone without installing Node, Chrome, or a local GPU.
+
+- Read GITHUB_RENDER.md before launching a hosted render.
+- Use the GitHub Actions workflow named **Render animated short**. Start with preview (540×960), inspect the MP4 and QA report, then run 2k (1440×2560) for the final export.
+- The workflow renders the selected Remotion composition, creates or loads its audio, checks audio/video duration, muxes an H.264/AAC MP4, and runs frame/audio QA.
+- For the built-in BridgeShort, provide both templates/voice/voice.wav and templates/voice/words.json to get the full narration/music/SFX mix. If neither file is present, the workflow creates original music and synchronized SFX without narration. If only one file is present, it fails rather than silently omitting narration.
+- For a different composition, provide a duration-matched audio/mix.wav at the repository root. The hosted workflow does not assume the bridge-specific sound timeline applies to another story.
+- The optional Kenney GLB models belong in public/bridge/kenney/. Missing props are tolerated; do not invent or fetch assets from untrusted sources.
+- A rendered MP4 is complete only after the artifact has been uploaded and the mux verifier confirms both audio and video streams. Never claim a render succeeded based only on a successful bundle or a silent intermediate MP4.
+
+The platform entry points in .github/skills/, .claude/skills/, and .gemini/skills/ point back to this canonical file so the art direction and workflow do not drift across agents.
