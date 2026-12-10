@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "render:bridge": "remotion render src/index.ts BridgeShort out/bridge/bridge-short.mp4 --codec=h264 --crf=22 --scale=0.5 --concurrency=2"
+    "render:bridge": "npm run render:bridge:preview",
+    "render:bridge:preview": "remotion render src/index.ts BridgeShort out/bridge/bridge-short-preview.mp4 --codec=h264 --crf=22 --scale=0.5 --concurrency=2 --gl=swangle",
+    "render:bridge:2k": "remotion render src/index.ts BridgeShort out/bridge/bridge-short-2k.mp4 --codec=h264 --crf=16 --scale=1.3333 --concurrency=2 --gl=swangle"
   },
   "dependencies": {
     "@react-three/fiber": "^9.1.2",
