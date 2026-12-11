@@ -4,6 +4,10 @@ The free Claude skill from the video **"How to Make Viral Animated Shorts Using 
 
 It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D world, with ink outlines, a painted town, lens blur, gliding cameras, a march score and sound effects. Everything is rendered with three.js inside Remotion on your own PC, with no AI video generator.
 
+## GitHub Copilot
+
+A Copilot-adapted skill is installed at `.github/skills/cartoon-3d-short/`. Its text-only style notes and MIT-licensed source templates are included; reference frames and contact sheets are excluded. The starter Remotion project is in `remotion-project/`. Its dependencies are not installed yet, and no MP4 has been rendered.
+
 Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
 
 ## What's inside
