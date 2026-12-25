@@ -1,166 +1,139 @@
 ---
-name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+name: sfc-english-short
+description: Make a ~30-45 s vertical (9:16) educational English Short for hispanohablantes under "SFC English" using Three.js inside Remotion, with clean geometric editorial visuals inspired by "En Pocas Palabras – Kurzgesagt" adapted to SFC English's palette, focused English vocabulary/phrase/usage callouts, and voice narration. Use when the user asks for an SFC English Short or says "use the sfc-english-short skill".
 ---
 
-# Cartoon 3D story short (three.js + Remotion)
+# SFC English Short (Three.js + Remotion)
 
-Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.
-- Code: `src/videos/bridge/` of your Remotion project (composition `BridgeShort`, 1080x1920, 30 fps).
-- Script, voice and sound: `~/bridge-short/`.
-- Style research: `references/`.
+Vertical 9:16 educational Shorts (1080x1920 or 1440x2560, 30 fps, ~30-45 s) for **SFC English**, designed to teach practical English to Spanish-speaking learners with clean geometric editorial visuals inspired by _En Pocas Palabras – Kurzgesagt_.
 
-The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, frames/).
-- Those videos are private study material. Never upload, publish or send them.
-- Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
-- Never say the channel's name in a voice-over or description.
+- Skill folder: `~/.claude/skills/sfc-english-short/`
+- Working projects: `C:\SFCenglish-Videos\shorts\` (horizontal videos go in `C:\SFCenglish-Videos\horizontales\`)
+- Style guide: `references/STYLE_BIBLE.md`
+- Starting code: `templates/short/`, the finished SFC English Short `alto-nivel-ingles`
+- Script and voice: skill `sfc-elevenlabs-guiones` (delivers `voz.mp3`)
 
-User rules that apply:
-- No captions or labels in the video.
-- English only.
-- Voice: one steady tone.
-- Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
-- Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
-- Save after every step.
-- "Just do it" once the script is approved.
+## Starting a New Short
+
+1. Copy `templates/short/` to `C:\SFCenglish-Videos\shorts\<slug>\` and rename it in `package.json`. Add `voz.mp3` at the root and in `public/`.
+2. `node_modules` is a junction to `C:\SFCenglish-Videos\shorts\empresas-internacionales\node_modules`. Never delete that project's `node_modules`: the other Shorts use it.
+3. It is a worked example, not a blank form. Keep the engine (`kit.ts`, `lensblur.ts`, `cardkit.tsx`, `world.ts`, `scripts/`, `audio/dsp.py`, `audio/instruments.py`) and rewrite the story: `SCRIPT.md`, `BRIEF.md`, `voice_data.py` turns and `MUTES`, `timeline.ts`, `sets.ts`, `acting.ts`, `Cards.tsx`, extra characters in `toon.ts` and the `events` of `audio/mix.py`.
+4. `voice.ts` and `words.json` are generated: `scripts/transcribe.py`, then `scripts/voice_data.py`.
+5. Check with `node node_modules/typescript/bin/tsc --noEmit` and stills (`node scripts/stills.mjs out/s_ 60,520 0.5`) before any full render.
+
+## Sound Identity
+
+Nothing is random and nothing is downloaded: `audio/mix.py` synthesizes music and effects from code with fixed seeds, so the same project always sounds the same.
+
+- **Never** use a march, whistling, fife or snare band: that is the sound of the original skill by Mr omi.
+- **SFC English sound:** warm pad, soft plucks, vibes and glockenspiel, light kick, well under the voice (about -14 LU, plus ducking).
+- **Avoid sameness between our own Shorts.** Earlier ones repeat the same two chord loops (F-Dm-Bb-C and C-Am-F-G) at 84-112 bpm. In every new Short change at least two of `BPM`, `KEY` and `PATTERN`, and preferably the chord loop too. Check the previous Short's `mix.py` first and write the choice in `SCRIPT.md`.
+- **Keep as brand signature:** the card pop, the teal chime for correct and the soft buzz for wrong.
+- **Match the mood:** interview = restrained; travel = bright; suspense or a secret = pad only; before a punchline = cut the music.
+- Effects follow the action on screen; do not add one to every card.
+
+## Core Brand & Pedagogical Rules
+
+- **Purpose:** Teach practical English for Spanish speakers (everyday vocabulary, natural phrases, word order, grammar/usage contrasts, pronunciation/rhythm, and false friends). Narrow broad topics to one clear takeaway that fits 30-45 s (longer sketch/dialogue formats are allowed when approved).
+- **Language:** Narration in neutral Latin American Spanish with target English words, phrases, and examples clearly highlighted.
+- **Visual style:** Clean geometric shapes, matte/satin editorial surfaces, diffused lighting, visual metaphors for language logic, and zero visual clutter (inspired by _En Pocas Palabras – Kurzgesagt_, adapted to SFC English).
+- **Active characters, no talking-head host or march music:** Do not use a static talking-head narrator. Active stylized characters (Lía and Teo, or anchored characters from `references/alan/` and `references/mama/`) must physically act out the conflict, contrast, or joke, supported by clear scenes, visual metaphors, geometric props, and structured English callouts. Do not default to historical march music.
+- **Captions, callouts & silent-viewing ES support (Non-competing `NOINK` hierarchy):**
+  - Place synced **non-continuous** English callouts/cards on the `NOINK` layer inside the safe zone (`X: 80–900 px`, `Y: 300–1420 px` on the 1080x1920 base) so Shorts/TikTok/Reels UI never covers key text.
+  - **Prohibited:** Continuous word-by-word Spanish subtitle walls, heavy black outlines, neon glows, or filler cards on every joke line.
+  - **Default ES micro-glosses (muted-viewer anchors):** Include concise Spanish summaries (max 1–2 short lines, ~6–8 words) on the **hook**, **key traps/punchlines**, or **closing recap**, anchored from the hook (0–4 s) when early context or vocab appears.
+  - **Optional dialogue/sketch ES support (explicitly approved in `BRIEF.md`/`SCRIPT.md` only):** For narrative sketches or multi-speaker jokes where muted viewers would lose the plot, allow a compressed 1-line Spanish summary per beat—never a literal transcript, and never duplicating an active English callout card on screen at the same time (translate or summarize the contrast instead).
+  - **Non-competition rules:** Keep ES summaries subordinated to 60–70% of the primary English callout scale, inside the `NOINK` layer using brand pill surfaces (`#130D24` / `#1E1235` at ~88–92% opacity with `#FCF8F2` text, or `#FCF8F2` with `#130D24` text on punchlines), with at least `24 px` vertical clearance from `✓`/`✗` cards and zero overlap with faces or focal props.
+- **Subtle Brand Watermark (closing window):**
+  - During the last **15–20 seconds** before the video ends (`durationInFrames - 600` to end, scaled dynamically for shorter videos), render a small, clean, unintrusive watermark reading `sfcenglish.com` on the `NOINK` layer.
+  - Keep it inside the 9:16 safe zone (`X: 80–900 px`, `Y: 300–1420 px` at 1080×1920), at **~50–65% opacity**, neutral light tone (`#FCF8F2`) with no heavy background pill, no glow, and zero competition with active vocabulary cards, ES summaries, or `✓`/`✗` callouts. Temporarily shift to a clear corner or pause visibility on frames where bright backgrounds, props, or faces reduce legibility.
+  - Fade in smoothly (~0.4 s) so it feels intentional rather than abruptly popping on screen.
+- **Brand palette:**
+  - Dark backgrounds: deep plum `#1E1235` / `#130D24` and dark navy `#20264A`.
+  - Light cards/surfaces: warm cream `#FCF8F2` and soft lavender `#E9D5FF`.
+  - Brand accents: purple `#8C30E8` / `#6C3CC5` and violet `#B76AFF`.
+  - Educational states: teal `#1FA398` (natural/correct English) and terracotta `#C9644B` (mistake/trap/false friend).
+- **Workflow & token efficiency:**
+  - Propose the micro-topic and script first; wait for the user's `voz.mp3` before heavy rendering.
+  - Standard mix: clear voice narration (`voz.mp3`), background bed and soft UI/accent SFX ducked underneath, mastered to `-14.3 LUFS` (peak around `-1.1 dB`); mux with `-map 0:v:0 -map 1:a:0`.
+  - Final export 2K vertical: `1440x2560`, `--scale 1.3333333333333333`, film grain OFF.
+  - Save progress after each step and keep temporary files clean.
+
+## Characters & Visual References
+
+- **Protagonist characters in the story:** Every Short **MUST include active story characters (clean geometric/editorial characters matching SFC English's style)** who act out the situation, confusion, or contrast so scenes feel alive rather than static.
+- **Dialogue lip sync:** Use turn-taking with simple stylized lip sync (3 mouth states: closed, half-open, open) driven by audio energy or `words.json`, **only on the active speaker** while the other reacts silently. Characters never lip-sync `VOZ EN OFF` or narrator lines.
+- **Reference frames check:** Inspect `references/frames/` during look setup and look checks to draw inspiration from vertical framing, character/figure staging, visual metaphors, and clean layout balance—while strictly enforcing SFC English's palette and safe zones.
+- **Action & micro-motion:** Align character reactions/gestures (`0-3` frames before key words) and subtle micro-motion/creeping camera push-ins so holds never look lifeless or trigger frozen-frame QA flags.
+- **Readability & clearance traps:** Keep props clear of the camera lens (avoiding huge cut-off blobs near the edges), avoid ambiguous clipped foreground shapes, keep any rim/highlight subtle and clean, and verify every card stays inside safe margins.
 
 ## Pipeline
-1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
-   - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
-   - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
-   - **Setting:** year, place, pride.
-   - **Action:** escalation over three or four beats, each a little bigger.
-   - **Snap:** the moment it breaks.
-   - **Deadpan double line:** "Luckily ... / Unluckily ...".
-   - **Explanation:** one physics idea through an everyday analogy (the kid on a swing).
-   - **Consequence:** the rule it created.
-   - **Callback twist:** the ending.
+
+1. **Topic & takeaway.** Pick one clear English point that works well in 30-45 s (narrow down if needed so it lands cleanly). Save key notes at the top of `SCRIPT.md`.
+2. **Script (~30-45 s).** Write a concise, punchy script in neutral Latin American Spanish with target English words/phrases:
+   - **Hook (0-4 s):** Immediate curiosity, everyday situation, natural phrase, or relatable contrast.
+   - **Context & Escalation:** Clear situation showing how Spanish speakers approach it or where confusion happens.
+   - **Explanation / Metaphor:** Visual breakdown showing the English logic, usage, or contrast (`#C9644B` terracotta for traps/mistakes vs. `#1FA398` teal for natural/correct English).
+   - **Payoff:** Short, memorable example in context that locks in the takeaway.
    - Never describe on screen what the viewer already sees.
-3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
-   - Put them in the project folder, e.g. `~/bridge-short/voice/`.
-   - Hand-fix the word timings. Everything is timed to words.json.
-4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
-   - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
-   - `XFADE`: crossfades at place/time changes.
-   - `FLASH_AT`: a white flash after the hook.
-   - `CAMS`: per-shot keys `{f, dur?, cut?, s: f => {pos, look, fov, roll}}`.
-   - `KICKS`: impact flip-shakes.
-   - `DOF`/`dofAt`: lens blur per beat.
-   - `FOREGROUND`: near framing props.
-   - Every visual reaction lands 0-3 frames before its word.
-5. **World.**
-   - `lights.ts`: LIGHTS plus the LOOK sky/river/cloud palette per light.
-   - `shade.ts`: two-tone shading and `untone()`.
-   - `build.ts`: town, houses and Kenney CC0 kit props, recoloured, with sight-line culling of anything blocking a camera.
-   - `paint.ts`: HD Canvas2D painted textures with seams painted in as dark tints.
-   - `world.ts`: sky shader, fog = horizon colour, river, per-frame posing, sun frozen per shot and camera-relative.
-6. **Characters.**
-   - `toon.ts`: the Canvas2D `Pen` drawing API, 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, face library.
-   - `cast.ts`: camera-facing billboards, crowds, effect cards, blinks, walk cycles. All billboards go on the `NOINK` layer.
-   - `cardshade.ts`: cards lit by the scene light, no emissive.
-7. **Post** (`Bridge.tsx` + `ink.ts` + `lensblur.ts` + `grade.ts`).
-   - Composer order: ink → lens pre → lens main → bloom → NEUTRAL tone map → grade (MSAA 4).
-   - Every pixel parameter scales with output height / 1920.
-8. **Sound** (`~/bridge-short/audio/`: timeline.py, sfx_gen.py, sfx.py, music.py, instruments.py, dsp.py, mix.py).
-   - Event table → synthesized SFX plus an original score ducked under the voice.
-   - Output: mix.wav (48 kHz, exact length), stems and cues.md.
-   - Lock the picture's time constants before the sound is made. Any later timing change means re-running the sound.
-9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
-   - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
-   - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
-   - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
-10. **Final render.**
-    - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
-    - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
-    - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
-    - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+3. **Voice & timings.** Wait for the user's `voz.mp3` in the project folder, generate word/phrase timings `words.json` (speech-to-text with timestamps), strip script tags (`[friendly]`, `[pause]`, etc.), and align visual beats, English callout cards, and ES summary pills (`0-3` frames before the spoken word, starting from the hook when applicable).
+4. **Shot & motion plan.** Set up the vertical 9:16 composition (`1080x1920` or `1440x2560`, 30 fps) and plan shot beats:
+   - Define shot ranges, lighting/mood states, and narrative beats.
+   - Use clean transitions on scene/beat changes.
+   - Use smooth camera glides and keep every hold moving with a subtle creeping push-in (no static holds that QA flags as frozen frames).
+   - Apply subtle depth-of-field blur on close-ups/inserts while keeping establishing/wide framing crisp.
+   - Keep foreground framing props clear of the lens and inside safe margins.
+5. **World, Props & Callouts.**
+   - Adapt lighting, fog, and sky/backdrop to SFC English's deep plum (`#1E1235` / `#130D24`), dark navy (`#20264A`), purple (`#8C30E8` / `#6C3CC5`), and violet (`#B76AFF`) mood, keeping plum/navy for backgrounds and depth and bright purples for intentional focal accents only.
+   - Never paint whole scenes, furniture, props, and outfits in uniform purple/violet: give characters and foreground props neutral, warm, or contrasting tones so silhouettes pop, and bring in terracotta (`#C9644B`) / teal (`#1FA398`) as soon as a mistake or correct usage appears (see the anti-monochrome rule in `references/STYLE_BIBLE.md`).
+   - Build clean geometric forms, editorial props, and light cards/surfaces (`#FCF8F2` warm cream and `#E9D5FF` soft lavender) with sight-line culling so nothing blocks the camera.
+   - Place **non-continuous** English vocabulary/phrase/contrast callouts on the `NOINK` layer using clean/unlit card surfaces so scene lighting or world outlines never muddy readability; layer compressed ES summaries strictly below/apart from them using the brand pill hierarchy (never word-by-word subtitle walls).
+6. **Post-processing.**
+   - Keep outline/ink passes ordered before lens blur passes, followed by bloom (only where intended), neutral tone mapping, and color grade.
+   - Scale every pixel-based parameter with `outputHeight / 1920`.
+   - Keep film grain OFF (it bloats file size and compresses poorly on short-form platforms).
+7. **Sound.**
+   - Build a clean, subtle background bed plus soft UI/accent SFX ducked cleanly under `voz.mp3`.
+   - Output `mix.wav` (48 kHz, exact video duration, `-14.3 LUFS` integrated, peak around `-1.1 dB`). Lock visual timing before finalizing audio.
+8. **Look checks (Stills).**
+   - Render test stills at key frames first to verify framing, safe zones for Shorts/TikTok/Reels, typography legibility, contrast (`#1FA398` vs. `#C9644B`), ES summary separation, and SFC English palette adherence before running full renders.
+9. **Final render & QA.**
+   - Render vertical 2K (`1440x2560`, `--scale 1.3333333333333333`) with clean H.264 settings.
+   - On Windows, launch long renders as a detached PowerShell process (`Start-Process node ... -RedirectStandardOutput render.log`) so they do not silently abort, and wait for that process to finish before muxing.
+   - Mux video and audio with `-map 0:v:0 -map 1:a:0` (Remotion outputs a silent audio track).
+   - Run automated QA checks (black frames, white frames, frozen frames, audio pops, and loudness) and fix any issues found.
+10. **Deliver & clean up.** Share the final `.mp4` path and wait for the user's approval. Once approved, run the step in **Cleanup after approval**.
 
-## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
-Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
-story lives in story.ts / build.ts layout / cast.ts roles. Opus max scores at the end: colour day 7, golden 5-6,
-lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (from 5/3/4/5/4/7/4/6 at the start).
-- **Light presets** (`lights.ts`, sun camera-relative and frozen per shot):
-  - day: az 75 / el 48, lit [1.58,1.5,1.33], shade [.30,.29,.36], lift [.05,.06,.11] (cool tint ONLY in shade), sky
-    top #3e7fd2 → horizon #b8d0ec, fog = horizon, 25→300 m, uSat 1.08, ~15 % blue haze past 60 m.
-  - golden: az 6 / el 7 (backlit low sun), key toward #FFB36B ×1.5, violet-blue shade (facade ≈ #444380), sky
-    #ffc47c → #8a6f8a, peach fog only past 50 m, sun disc #ffcf9e + bloom, contact blobs + real card shadows.
-- **Albedos** (`paint.ts`/`build.ts`): muted brick / cream / ochre / terracotta houses with plinth, cornice, sills,
-  hoods, door step, chimney + pot, heights 7 / 8.4 / 9.8 m; warm grey/beige stone (saturation −35 % from "storybook");
-  ochre wood deck C* ~51-58 with near-black seams; iron dark and desaturated. Never lemon, never lavender lit faces.
-- **Ink** (`ink.ts`): #030303, 5.1 px near (6 m) → 3.3 px far (90 m) at 1080x1920, creases ×0.8 from 35°, depth
-  jumps from 1 %, fog tint 0.3 only far; character cards on layer `NOINK` (they carry their own plum ink).
-- **Lens** (`lensblur.ts` + `dofAt` in story.ts): cInf px at 1080: hook/river CU 15-16, close-ups 12-14, MS 10-12,
-  park 7, golden sway 5, wides/aerials 0. Focus on the eyes of the front row.
-- **Post** (`Bridge.tsx`): ink → lens pre → lens main → bloom (thr 1.0, int .5, 6 levels, radius .6) → NEUTRAL tone
-  map → grade; MSAA 4. Film grain exists but is OFF (reference measures no grain; it quadruples the file size).
-- **Characters** (`toon.ts`/`cast.ts`/`cardshade.ts`): bean heads h/w .94, plum ink #241726, eyes .26 W apart, no blush,
-  14 expressions; adults 3.5 head-heights; walk bob 5 %, lean 1-7°, planted 0.8 m stride; blinks 0.5-2.3 s; tight
-  contact shadow ~.5 under the feet + sun-direction tail by day; golden rim inner only (never an offset outer copy).
-- **Camera** (`story.ts`): cuts on big jumps, smootherstep glides 18-40 f, every hold creeps (no static hold ≥4 f),
-  flip kicks decaying over 7 f on impacts, 4-4.6° rolls, foreground props (`FOREGROUND`) in ~1/3 of shots.
+## Cleanup after approval
 
-## Look targets (measured from the reference; see references/reports/)
-- **Ink:**
-  - World lines: about 3 px at 1080 wide, near-black #0b0a0c, nearly constant with distance. Silhouettes, depth jumps and normal creases only. No line on wall/floor joins or the horizon. Character cards are never outlined by the world ink.
-  - Character ink: dark plum #201628-#2f1d28, thicker on the bottom/shadow side.
-- **Colour:**
-  - Day median luma ~.57. Non-ink p5 ~.23 (no crushed blacks). Lit chroma C* p90 ~55. Day sky top ~#5e93d9, horizon 1.28x brighter.
-  - Golden: peach horizon #ffd08a, violet-blue shadows (never brown), backlit sun.
-- **Depth:**
-  - DOF on about 1/3 of screen time (CU, MS, inserts), cInf 10-16 px at 1080, focus on the eyes. Establishing and wide shots stay sharp.
-  - Fog = horizon colour, 25→420 m day, 20→360 m golden.
-  - Bloom only on HDR emissives: threshold 1.0.
-- **Camera:**
-  - Hard cuts on big jumps. Everything else is a smootherstep glide of 18-40 f, peak ≤ 25 px/f at 720p.
-  - Every hold pushes in 0.15-0.35 %/f, with 0.6 %/f on punch words.
-  - Rolls of 4-5°.
-  - No hand-held float. Impact shakes flip sign every frame and decay over 7 f.
-- **Characters:**
-  - About 3.5 head-heights tall, legs 1.4 HH.
-  - Stick limbs about 0.055 of head width, ink-dot hands.
-  - Bean head (h/w ~0.93, narrower chin, pointier crown).
-  - No blush or eye highlights. Faces at brightness ~.93.
-  - Walk bob 3-7 %, lean 1-7°, planted feet.
-  - Blinks every 0.5-2.3 s, lasting 4 f.
+Required last step of every video, only once the user has said the **final video** is approved (delivering it, or approving the script or stills, is not enough). Approval covers this cleanup; no need to ask again.
 
-## Look-match loop (how the bridge look was reached; reuse for any "make it look like X" pass)
-1. **Measure the reference first.** One analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md`. Shared brief: `compare/CONTEXT.md`. Reports are the source of truth for every agent after.
-2. **Sandboxes, one owner per file.** Copy the project folder to `src/videos/<name>_{cam,world,mat,char,post}` with entries `src/sandboxes/<n>/index.tsx` (same `index.tsx` as main, only the import path changed). Ownership used for the bridge:
-   - cam: story.ts (camera keys, cuts, kicks, DOF table, foreground props)
-   - world: world.ts, lights.ts, shade.ts, grade.ts (sun, sky, fog, river, colour, grade)
-   - mat: paint.ts, build.ts (painted textures, buildings, props)
-   - char: toon.ts, cast.ts, cardshade.ts (character drawing, posing, card lighting, fx cards)
-   - post: ink.ts, Bridge.tsx, lensblur.ts (outline pass, composer, lens blur, bloom)
-   Agents only edit their own files in their own sandbox and render stills with `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx node scripts/bridge-stills.mjs out/<name>/<n>/x_ <frames> 0.5`.
-3. **Merge** with `python scripts/bridge_merge.py [cam,world,mat,char,post]` (backs main up to `backup/bridge_<time>/`, copies owned files only). Then `npx tsc --noEmit` (filter to the project folder), then **re-sync every sandbox from main** (`cp -f src/videos/<name>/* src/videos/<name>_<n>/`) before the next round.
-4. **Verify** with a fresh Opus max agent: side-by-side sheets (`python scripts/sbs_sheet.py out.jpg --ours a b --ref r1 r2`), score each area out of 10 (colour day / golden, lighting, ink, textures, characters, depth, composition) plus a numbered fix list with frame numbers. Map each fix to the file owner and resume that owner's agent with SendMessage (keeps its context). Bridge scores: round 1 5/3/4/5/4/7/4/6 → round 2 5/4/5/6/4/7/6/6 → round 3 see notes.
-5. Contracts between owners live in exported constants (e.g. `NOINK` layer from ink.ts, `dofAt`/`FOREGROUND` from story.ts, `LIGHTS`/`LOOK` from lights.ts). Changing a contract means telling every owner that reads it.
+```
+python -X utf8 ~/.claude/skills/sfc-english-short/scripts/limpiar.py "C:/SFCenglish-Videos/shorts/<slug>"            # list only
+python -X utf8 ~/.claude/skills/sfc-english-short/scripts/limpiar.py "C:/SFCenglish-Videos/shorts/<slug>" --borrar   # delete
+```
 
-## Gotchas
-- Kenney nature-kit materials are teal: recolour them by material name in build.ts.
-- Cameras end up inside houses: the sight-line culler in build.ts/world.ts removes anything blocking any camera ray.
-- Ink in the same merged effect pass as DOF gets overwritten. Ink must be its own pass before the blur.
-- Pixel-sized post parameters must scale with resolution: stills are at 0.5, the final at 1.333. R3F clamps dpr to ≥ 1, so `--scale 0.5` stills still render a 1080x1920 buffer.
-- **Disk:** every Remotion bundle copies `public/` (~1.3 GB) into `the temp folder\remotion-webpack-bundle-*` and never deletes it. 60+ GB filled the system drive during the bridge passes and a render died with ENOSPC. Always render with `export TEMP='<big drive>/remotion-tmp' TMP='<big drive>/remotion-tmp'` (bridge-stills.mjs sets it itself) and ask the user before deleting old bundle folders in the shared the temp folder (auto mode blocks the sweep). <big drive>/remotion-tmp fills too (~500 folders / 110 GB after the 4 bridge rounds): when a project is finished and nothing is rendering, delete its `remotion-webpack-bundle-*` and `puppeteer_dev_chrome_profile-*` folders there.
-- In JS strings write `"<big drive>/remotion-tmp"`, never `"<big drive>\remotion-tmp"` (`\r` becomes a carriage return).
-- Remotion writes a silent audio track: mux with `-map 0:v:0 -map 1:a:0`.
-- Sub-agents can't write report files in this harness: ask them for a ≤150-word final message and save it yourself to `out/<name>/<n>/REPORT.md`.
-- Scratch `.ts` files inside `out/` break `tsc`: name them `.txt`.
-- 2K renders run ~4 fps (≈10 min for 67 s). Stills at 0.5 take 3-8 s each after a ~40 s bundle.
-- Film grain at 2.5 % made the 2K file 910 MB instead of ~250 MB and will turn to mush on YouTube; the reference has none. Keep it off.
+1. Run the list first and read it. If it shows anything that is not a cache, temporary file, QA review or test image, stop and ask.
+2. Run it with `--borrar`. **If another video or series is still in progress, add `--conservar-cache`** (to the list too): the Remotion cache is shared by all projects. It deletes the shared Remotion cache (it rebuilds itself; the next render is slower), `.bundle*`, `tmp`, `qa*`, `stills` and test images inside `out/`. It refuses to run without a final video or while a render is active: wait for the render, never stop it.
+3. It keeps videos, audio, code, `out/parts`, delivery folders and thumbnails. Images with an unknown name are kept and listed; mention them to the user. Never delete `out/` whole: the final video may exist only there.
+4. Tell the user how much space was freed.
 
-## Readability traps the verifier caught (check every new prop/shot for these)
-- **A swing drawn as one rope that disappears behind the kid reads as a HANGING.** Always two ropes to a wide plank
-  with the kid between them (`swingKid` in toon.ts), and a frame whose legs clear the arc (A-frame at each end).
-- Props or flotsam closer than ~2 m to a lens become huge cut-off blobs at the frame edge. When a camera moves, re-check
-  every prop near its new position (the river cameras moved into the floating hats).
-- A foreground bush cut by the frame edge reads as a "green ball"; a foreground prop must be recognisable or gone.
-- Flags: red + yellow star/diamond reads as Vietnam's. Use a period-correct flag (St George's cross for England 1831).
-- Painted signs lit by a side sun go grey-blue and unreadable: give the sign face an unlit material.
-- Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
-- Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
-- Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+## Look & Readability Targets
+
+- **Safe zones:** Keep all callouts, labels, ES summary pills, and typography inside `X: 80–900 px`, `Y: 300–1420 px` (1080x1920 base), and keep key visual elements clear of Shorts/TikTok/Reels UI overlays (top bar, right-side action buttons, and bottom caption/music area).
+- **Text discipline:** Priority English callouts (non-continuous) + compressed ES summary pills (max 1–2 short lines, 60–70% scale, no word-by-word subtitle walls and no duplicate text when the English card already carries the beat).
+- **Color & contrast:** Maintain strong legibility between dark plum/navy backdrops, warm cream/lavender cards, terracotta (`#C9644B`) error/trap states, and teal (`#1FA398`) correct/natural states; avoid crushed blacks or washed-out labels.
+- **Camera motion:** Use cuts on big jumps, smooth glides on transitions, and subtle creeping push-ins on holds (no static freezes).
+- **Depth & post:** Keep DOF focused on key subjects/callouts, scale pixel parameters with `outputHeight / 1920`, and keep film grain OFF.
+
+## Technical Gotchas
+
+- **Ink & Blur order:** Outline/ink passes in the same merged pass as DOF get overwritten; keep outlines as their own pass before lens blur.
+- **NOINK callouts:** Put text, English callout cards, and ES summary pills on `NOINK` so world outlines never double-outline letters.
+- **Unlit cards:** Text or vocabulary cards hit by directional scene lights can turn grey-blue or low-contrast; use clean/unlit card materials for crisp readability.
+- **Camera clearance:** Props too close to the camera lens (~2 m or less) become huge cut-off blobs at frame edges; keep camera paths clear and cull blocking props.
+- **No static freezes:** Static holds can trigger frozen-frame flags in QA; always keep subtle motion active.
+- **Resolution scaling:** Scale all pixel-based shader/blur/outline parameters by `outputHeight / 1920`.
+- **Disk & temp paths:** Remotion bundles copy `public/` into temp folders and do not always clean them automatically. Point `REMOTION_TMP` / `TMP` (using forward slashes `/` in JS strings) to a drive with ample free space, and clean up with **Cleanup after approval** once the video is approved.
+- **Clean TypeScript:** Never leave scratch `.ts` files inside `out/` (use `.txt` instead) so `tsc` does not break.
+- **Audio muxing:** Always pass `-map 0:v:0 -map 1:a:0` when muxing audio with the rendered video.

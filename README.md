@@ -1,33 +1,34 @@
-# Claude Animated Shorts
+# SFC English Short
 
-The free Claude skill from the video **"How to Make Viral Animated Shorts Using Claude (Full Workflow)"**.
+Skill de Claude Code para crear Shorts verticales (9:16) que enseñan inglés a hispanohablantes, con personajes animados, tarjetas en inglés y ayudas en español. Todo se genera por código en el PC, sin IA que genere video.
 
-It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D world, with ink outlines, a painted town, lens blur, gliding cameras, a march score and sound effects. Everything is rendered with three.js inside Remotion on your own PC, with no AI video generator.
+## Qué contiene
 
-Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
-
-## What's inside
-| Path | What it is |
+| Ruta | Qué es |
 |---|---|
-| `SKILL.md` | The skill: the full pipeline, every rule, every fix, and the final look values |
-| `templates/bridge/` | The full source of the bridge short: world, characters, ink, lens blur, grade, story/camera |
-| `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
-| `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
-| `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
-| `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
-| `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
-| `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
+| `SKILL.md` | Las instrucciones: marca, proceso, sonido y control de calidad |
+| `templates/short/` | Código de partida: el Short terminado `alto-nivel-ingles` |
+| `templates/short/src/` | Escenas, personajes y cámara (TypeScript y Three.js) y tarjetas (React) |
+| `templates/short/audio/` | Música, efectos y mezcla (Python) |
+| `templates/short/scripts/` | Tiempos de la voz, imágenes de prueba y revisión |
+| `references/STYLE_BIBLE.md` | Guía visual de SFC English |
+| `references/alan/`, `references/mama/` | Personajes fijos |
+| `references/reports/`, `references/frames/` | Informes técnicos e imágenes de estudio de la skill original |
 
-## Install
-1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
-2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg.
-3. In Claude Code, say: *"Use the cartoon short skill and make a short about …"*.
+## Qué necesita
 
-Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
+Node con [Remotion](https://www.remotion.dev/) y `@remotion/three`, Google Chrome, ffmpeg y Python 3 con `numpy`, `scipy` y `faster-whisper`.
 
-## Notes
-- Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
-- Story, characters and voice should always be your own. Use the references for the look, not the content.
+Remotion tiene su propia licencia: gratis, también para uso comercial, para personas y empresas de hasta 3 empleados.
 
-## License
-The code and docs are MIT (see `LICENSE`). The reference frames are included for style study only.
+## Cómo se usa
+
+1. Guion y voz con la skill `sfc-elevenlabs-guiones`.
+2. En Claude Code: «Haz un SFC English Short sobre…».
+3. Revisar las imágenes de prueba, aprobar y crear el video final.
+
+## Origen y licencia
+
+Adaptación de la skill de Mr omi «Claude Animated Shorts» (MIT). De ella proceden el proceso general, los informes técnicos y parte del código, como `lensblur.ts`, `dsp.py` e `instruments.py`. La marca, la guía visual, los personajes y los videos son de SFC English.
+
+El código y la documentación se publican con licencia MIT (ver `LICENSE`). Las imágenes de `references/frames/` son solo para estudiar el estilo y no están cubiertas por ella.

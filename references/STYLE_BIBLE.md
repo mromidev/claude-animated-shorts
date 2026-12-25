@@ -1,44 +1,43 @@
-# the reference channel style bible (study of latest 20 shorts, 2026-10-30)
-Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, per-video measurements: measure/summary.json,
-30 fps contact sheets: measure/<video>_sheets/ (each sheet = 2 s, 60 frames).
+# SFC English — Style Bible (Vertical Shorts)
 
-## Format
-- Vertical 1080x1920, 30 fps, 31-78 s (median ~60 s), voice starts at frame 1-4 (no intro, no logo, no outro, no CTA).
-- Voice: one male narrator, fast and steady: 3.5-4.1 words/s (median 3.7), almost no pauses (word gaps >0.25 s total <1 s per video).
-- Loudness -14 LUFS integrated, LRA ~2.4 LU (heavily compressed). Music/SFX bed under voice only ~5-10 dB below speech.
-- Captions: one word (sometimes 2-3) at a time, white bold sans, thin black outline, lower-middle, hard swaps on each word.
-  (OUR RULE: no captions unless the user asks.)
+Visual, pacing, script, camera, and audio guide for ~30-45 s vertical Shorts (9:16, 1080x1920 or 1440x2560 at 30 fps) teaching practical English to Spanish-speaking learners.
 
-## Script formula (20/20 follow it)
-1. **Hook = paradox stated as fact, sentence 1, no setup.** A person did something that sounds dumb/impossible with stakes,
-   or "If you X, you'd Y", or "X is illegal, yet ...". ~10-16 words.
-2. **Setting in 1-2 lines**, present tense, concrete details (time of day, a named everyman, numbers).
-3. **Escalation, 3-6 beats**: others laugh / doubt / mock (short in-character dialogue lines), stakes climb.
-   1-2 exaggeration jokes per video (claim vs reality, "so slow X, and X was ...").
-4. **Mystery beat**: a question or "Wait, ...?" (~1 per video).
-5. **Pivot word "You see,"** (14 of 20 videos) → the real mechanism. Often an everyday analogy
-   ("Ever ...?", "think about the last time ...", "picture your body as ...").
-6. **Ironic payoff** in the last 1-2 sentences, short, lands the twist. Video ends on the last word.
-- Two modes: story mode (third person "he", named everyman, present tense) and "Imagine you're..." second person.
-- Sentences ~13.5 words median, plain spoken English, contractions, no jargon unless explained in the next clause.
+## Format & Pacing
 
-## Picture
-- 2D flat cartoon characters (simple outlined faces, thin black outline, flat colors) standing in **3D toon environments**.
-- 3D environments: hand-painted textures, saturated colors, **thin black ink outlines on 3D geometry** (edges + creases),
-  soft depth of field on backgrounds, warm key light + blue/purple shadows, light pools (window light) that also tint the characters.
-- Characters receive scene light/shadow (they are lit, not pure emission), cast ground shadows.
-- Color stats (per video median): lum mean 0.43-0.54, lum std 0.21-0.29, p2 0.03-0.11 (deep darks), p98 0.9-1.0,
-  saturation 0.38-0.65 (very saturated). Lighting changes with story beats (noon -> sunset -> night-blue for the explanation).
-- Every sentence is illustrated literally; props carry the joke (beers, frogs, milk cart).
+- **Aspect & length:** Vertical 9:16, 30 fps, ~30-45 s. Start right away with the hook—no long intros, heavy logos, or dead outros.
+- **Voice & rhythm:** Clear, natural neutral Latin American Spanish narration with target English words, phrases, and examples clearly spoken and highlighted. Keep pacing brisk and trim long dead pauses so retention stays strong; finish cleanly right after the final takeaway.
+- **Audio & mix:** Keep voice narration front and center (`-14.3 LUFS` target, peak around `-1.1 dB`); keep background bed and soft UI/accent SFX clearly ducked below speech with clean muxing (`-map 0:v:0 -map 1:a:0`). Flag loud peaks/cuts for quick mobile listening check before publishing.
 
-## Camera / editing (measured)
-- **Hard cuts almost never**: 0-1 per video in 12/20 videos; most "cuts" detected are 4-frame flash effects.
-- Camera holds ~80% of frames (moves < 0.5 px/frame); moves are **ease-out bursts**: peak speed at the first frame of the move,
-  decaying over ~8-10 frames (720p px/frame e.g. 6, 26, 12, 14, 6, 5, 2, 1).
-- Transitions = continuous camera moves: follow an object (bullet, oil stream, ball) from one subject to the next,
-  whip pans with motion blur, fly-through (window/porthole), or a 6-8 frame crossfade dissolve when changing place.
-- Slow push-ins during holds; low camera heights; frequent dutch tilts for drama/falls.
+## Teaching & Script Formula (30-45 s)
 
-## Effects
-- Muzzle fire, glow/aura bursts, sparkles on impact, splash sprites, speed lines, dust puffs, music notes, stars,
-  light shafts; all flat 2D cartoon sprites composited into the 3D scene.
+Designed for practical English lessons (everyday vocabulary, natural phrases, word order, usage contrasts, and false friends—not limited to false friends). Scope broad topics down to one clear, high-impact takeaway that fits 30-45 s:
+
+1. **Hook:** Open immediately with a relatable mistake, everyday situation, natural expression, or curiosity contrast.
+2. **Context & Trap/Usage:** Show how Spanish speakers commonly approach it or where confusion happens in real usage.
+3. **Clear Breakdown:** Contrast mistake/trap vs. natural/correct English (or show the practical logic/example clearly).
+4. **Payoff:** Close with a short, memorable example or rule of thumb that sticks.
+
+- **Visual over literal narration:** Let visuals, metaphors, and cards carry the structure rather than reading every screen element out loud.
+
+## Picture & Brand Identity (SFC English)
+
+- **Editorial aesthetic & active characters:** Clean geometric shapes, matte/satin surfaces, diffused lighting, and clear visual metaphors inspired by "En Pocas Palabras – Kurzgesagt", adapted to SFC English (no historical march music). Avoid static talking-head narrators; instead, mandate active stylized characters (Lía and Teo, or scene-specific characters) physically acting out the conflict, contrast, or joke. For short 2–4 s dialogue intros, use turn-taking simple stylized lip sync (3 mouth states: closed, half-open, open) driven by audio energy or `words.json` only on the active speaker while the other reacts silently.
+- **Brand palette:**
+  - Deep plum (`#1E1235` / `#130D24`) and dark navy (`#20264A`) for dark backgrounds/depth.
+  - Warm cream (`#FCF8F2`) and soft lavender (`#E9D5FF`) for clean cards and surfaces.
+  - Brand purple/violet (`#8C30E8`, `#6C3CC5`, `#B76AFF`) for accents, framing, and structure.
+  - Terracotta (`#C9644B` with `✗`) for mistakes, traps, or false friends; teal (`#1FA398` with `✓`) for natural/correct English.
+- **Purple & figure-ground balance (anti-monochrome rule):** Keep deep plum (`#1E1235` / `#130D24`) and dark navy (`#20264A`) for backgrounds and depth, but do NOT paint entire scenes, furniture, props, and character outfits in uniform purple/violet shades. Give characters and foreground props distinct neutral, warm, or contrasting tones so silhouettes pop clearly from the background. Reserve bright brand purples (`#8C30E8`, `#6C3CC5`, `#B76AFF`) for intentional focal accents, and introduce terracotta (`#C9644B`) and teal (`#1FA398`) early whenever a mistake or correct usage appears—not only in the final recap card.
+- **Callouts, NOINK & safe zones:** Keep all cards, labels, and typography on a dedicated NOINK layer (no overlapping ink outlines, volumetric fog, or occluding props within 2 m of the lens). Trigger character reactions and cards 0–3 frames BEFORE the spoken key phrase. Enforce strict 9:16 safe zones (`X: 80–900 px`, `Y: 300–1420 px` on 1080×1920 base) and disable film grain globally. Avoid manually writing full continuous narration subtitles inside code to keep token usage lean.
+
+## Camera, Motion & Effects
+
+- **No static holds:** Avoid completely frozen holds; keep a subtle creeping push-in during holds so motion stays alive and passes QA cleanly.
+- **Smooth moves & transitions:** Use controlled ease-out camera moves and clean transitions (smooth pans, framing shifts, or brief crossfades) when shifting beats or examples.
+- **Subtle effects:** Use clean geometric props, visual metaphors, and light accent effects (highlights, indicators, simple motion cues) to emphasize key English terms without visual clutter.
+
+## Render & QA Standards
+
+- **2K Vertical Scale:** Always render 2K vertical (`1440×2560`, 30 fps) with `--scale 1.3333333333333333` (exact integer height).
+- **Windows Stability:** Run long Remotion renders as detached/independent PowerShell processes so they do not silently abort.
+- **Pipeline Order:** `stills.mjs` (0.5x approval stills) -> 2K render -> FFmpeg mux (`-map 0:v:0 -map 1:a:0`) -> `python scripts/short_qa.py` (no black/white/frozen frames or accidental silences) -> remove heavy temp folders (`remotion-webpack-bundle-*`, `puppeteer_dev_chrome_profile-*`).
